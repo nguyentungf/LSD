@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HUST History</string>
+    <string name="title_activity_main">HUST History</string>
+    <string name="package_name">vn.hust.history</string>
+    <string name="custom_url_scheme">vn.hust.history</string>
+</resources>
