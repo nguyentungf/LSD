@@ -2,10 +2,9 @@
 
 Ứng dụng ôn tập 8 câu tự luận Lịch sử Đảng Cộng sản Việt Nam (44 ý chuẩn hóa) được đóng gói cho Android từ mã nguồn gốc `d:\HUST-History-v1.2-source` (giữ nguyên bản web gốc không bị thay đổi).
 
-## Dữ liệu đáp án được giữ nguyên 100%
-- **Câu 2, 3, 5, 6, 8, 11**: Đáp án từ tài liệu **Hust Bro — Lịch sử Đảng kỳ 2025.2**.
-- **Câu 14, 15**: Đáp án từ **CLB Hỗ trợ Học tập Bách khoa (`Lịch_sử_đảng.pdf`, Câu 7–8, tr. 10–12)**.
-- **44 khóa tiến độ**: `[5, 5, 5, 5, 5, 6, 7, 6]`, tương thích ngược với bản sao JSON v1.2.
+## Dữ liệu đáp án theo `LSĐ_2026.1.pdf`
+- **Toàn bộ 8 câu ôn tập**: Đáp án được cập nhật 100% theo tài liệu **`LSĐ_2026.1.pdf`** (Câu 1–6 và Câu 8–9, trang 1–16).
+- **44 khóa tiến độ giữ nguyên**: Giữ nguyên ID câu `[2, 3, 5, 6, 8, 11, 14, 15]` và 44 khóa `[5, 5, 5, 5, 5, 6, 7, 6]`, tương thích ngược với dữ liệu đã lưu và mã tiến độ `HH1-`.
 
 ## Nâng cấp dành riêng cho Android Mobile
 - **Sửa lỗi hiển thị & lưu trữ mobile**:
@@ -23,7 +22,7 @@
   - **Ôn nhanh hôm nay (5 phút)** (5–10 thẻ ưu tiên Sổ sai + đến hạn) & **Chuỗi ngày học (Streak)**.
   - **Chế độ Đọc đêm**: `Sáng` / `Vàng dịu` / `Tối`.
   - **Nghe ôn thụ động (TTS tiếng Việt)**: đọc `Ôn nhanh` hoặc `Bài tổng hợp`, tốc độ `1x / 1.25x / 1.5x`, tự chuyển câu tiếp theo, hẹn giờ tắt `15 / 30 phút`.
-  - **Bảng Chống nhầm trước giờ thi**: tổng hợp mốc 12/12–19/12–20/12/1946, cặp `quyết định nhất` vs `quyết định trực tiếp`, bộ số Đại hội VI (`774,7%`, 4–4–3–5), mốc `2025 / 2030 / 2045` & 3 đột phá Đại hội XIII.
+  - **Bảng Chống nhầm trước giờ thi**: tổng hợp chuỗi mốc `18/12–19/12–20/12–22/12/1946`, cặp `quyết định nhất` vs `quyết định trực tiếp`, bộ số Đại hội VI (`774,7%`, 4–4–3–5), mốc `2025 / 2030 / 2045` & 3 đột phá Đại hội XIII, dấu mốc 2026 & Nghị quyết số 19 (28/7/2026).
   - **Keep Awake + Chuông/Rung** khi thi thử / đếm giờ tập trung, cùng **Thông báo nhắc ôn hàng ngày** (`@capacitor/local-notifications`).
 
 ## Kiểm thử & Đồng bộ sẵn sàng

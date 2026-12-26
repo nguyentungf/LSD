@@ -24,7 +24,7 @@ import {
 import { encodeProgress, decodeProgress } from "./codec.ts";
 import { CHEAT_ITEMS } from "./cheatsheet.ts";
 
-test("Đúng 8 câu, 44 thẻ và các từ khuyết", () => {
+test("Đúng 8 câu, 44 thẻ và các từ khuyết không trùng lặp", () => {
   assert.deepEqual(ids, [2, 3, 5, 6, 8, 11, 14, 15]);
   const cards = readFileSync("cards.txt", "utf8")
     .trim()
@@ -32,7 +32,13 @@ test("Đúng 8 câu, 44 thẻ và các từ khuyết", () => {
     .map((x) => x.split("|"));
   assert.equal(cards.length, 44);
   assert.equal(all.length, cards.length);
-  for (const [q, a, k] of cards) assert.ok(q && a.includes(k), q);
+  const cleanedKeywords = new Set();
+  for (const [q, a, k] of cards) {
+    assert.ok(q && k && a.includes(k), q);
+    const norm = clean(k);
+    assert.ok(!cleanedKeywords.has(norm), `Từ khóa trùng: ${k}`);
+    cleanedKeywords.add(norm);
+  }
   for (const n of ids) assert.ok(question(n).p.length >= 5);
 });
 
@@ -105,16 +111,10 @@ test("Bài tổng hợp có đủ phần mở, triển khai từng ý và kết 
     assert.ok(
       q.body.every((a) => a.length > 0 && a.every((p) => p.trim().length > 10)),
     );
-    assert.ok(!JSON.stringify(q).includes("3/2/1920"));
   }
-  assert.match(
-    question(14).body[1].join(" "),
-    /vượt qua mức thu nhập trung bình thấp/,
-  );
-  assert.match(question(15).body[3].join(" "), /biên giới Tây Nam/);
 });
 
-test("Giữ khóa tiến độ của 44 ý bản 1.0 và tương thích bản sao v1.2", () => {
+test("Giữ khóa tiến độ của 44 ý và tương thích bản sao v1.2", () => {
   const old = [5, 5, 5, 5, 5, 6, 7, 6].flatMap((count, i) =>
     Array.from({ length: count }, (_, j) => ids[i] + "-" + j),
   );
@@ -138,67 +138,43 @@ test("Giữ khóa tiến độ của 44 ý bản 1.0 và tương thích bản sa
   assert.ok(valid(v12Backup));
 });
 
-test("Đại hội XIII và ba mốc phát triển theo câu 7 của PDF mới", () => {
-  const q = question(14);
-  assert.equal(q.src, "Câu 7 · tr. 10–11");
-  assert.match(q.intro, /25\/1 đến ngày 1\/2\/2021/);
-  for (const t of [
-    "COVID-19",
-    "35 năm",
-    "30 năm",
-    "2025",
-    "2030",
-    "2045",
-    "thể chế",
-    "nguồn nhân lực",
-    "viễn thông",
-  ]) {
-    assert.ok(q.p.join(" ").includes(t) && q.body.flat().join(" ").includes(t), t);
+test("Toàn bộ 8 câu đồng bộ theo tài liệu LSĐ_2026.1.pdf", () => {
+  const expectedSrc = [
+    [2, "Câu 1 · tr. 1–3"],
+    [3, "Câu 2 · tr. 3–5"],
+    [5, "Câu 3 · tr. 5–8"],
+    [6, "Câu 4 · tr. 8–10"],
+    [8, "Câu 5 · tr. 10–12"],
+    [11, "Câu 6 · tr. 12–14"],
+    [14, "Câu 8 · tr. 14–15"],
+    [15, "Câu 9 · tr. 15–16"],
+  ];
+  for (const [n, src] of expectedSrc) {
+    assert.equal(question(n).src, src);
   }
-  assert.doesNotMatch(JSON.stringify(q), /4.700|5.000|GDP/);
-});
 
-test("Câu 15 theo đúng 5 thành tựu và đánh giá chung của câu 8 PDF", () => {
-  const q = question(15);
-  assert.equal(q.src, "Câu 8 · tr. 11–12");
-  assert.equal(q.p.filter((t) => t.startsWith("Thứ ")).length, 5);
-  const cards = readFileSync("cards.txt", "utf8").trim().split("\n").slice(-6);
-  [
-    "nửa tháng",
-    "Điện Biên Phủ",
-    "Chiến dịch Hồ Chí Minh",
-    "nghĩa vụ quốc tế",
-    "Đại hội VIII",
-    "uy tín quốc tế",
-  ].forEach((t, i) => {
-    assert.ok(
-      q.p.join(" ").includes(t) &&
-        q.body[i].join(" ").includes(t) &&
-        cards[i].includes(t),
-      t,
-    );
-  });
-});
-
-test("Các câu 2, 3, 5, 6, 8, 11 đồng bộ theo tài liệu Hust Bro", () => {
   const expected = [
     [
       2,
       [
-        "yêu sách 8 điểm",
-        "Bản án chế độ thực dân Pháp",
-        "Đường Kách Mệnh",
-        "vô sản hóa",
-        "3 yếu tố",
+        "1858",
+        "vui mừng đến phát khóc",
+        "1922–1925",
+        "Cộng sản đoàn",
+        "báo Thanh niên",
+        "06/01–07/02/1930",
+        "kết hợp biện chứng",
       ],
     ],
     [
       3,
       [
-        "tư sản dân quyền",
-        "nam nữ bình quyền",
-        "bạo lực cách mạng",
-        "ngọn cờ tập hợp toàn dân",
+        "Cương lĩnh Hồ Chí Minh",
+        "trí thức học trò",
+        "tư sản dân tộc",
+        "tổ chức Đại Việt",
+        "quần chúng vô sản Pháp",
+        "gần 100 năm",
       ],
     ],
     [
@@ -213,10 +189,12 @@ test("Các câu 2, 3, 5, 6, 8, 11 đồng bộ theo tài liệu Hust Bro", () =>
     [
       6,
       [
-        "Pháo đài Láng",
-        "mỗi làng xã là một pháo đài",
-        "văn hóa nô dịch",
-        "ngọn cờ dẫn đường",
+        "cuối tháng 10/1946",
+        "18/12/1946",
+        "20/12/1946",
+        "22/12/1946",
+        "Pháo Đài Láng",
+        "đầu năm 1947",
       ],
     ],
     [
@@ -224,12 +202,40 @@ test("Các câu 2, 3, 5, 6, 8, 11 đồng bộ theo tài liệu Hust Bro", () =>
       [
         "quyết định nhất",
         "quyết định trực tiếp",
-        "mâu thuẫn chung",
+        "một quân đội thống nhất tiến hành",
+        "Hiệp nghị Giơ-ne-vơ",
         "tiền lệ trong lịch sử",
       ],
     ],
     [11, ["774,7%", "lấy dân làm gốc", "hàng xuất khẩu", "kinh tế đối ngoại"]],
+    [
+      14,
+      [
+        "25/01",
+        "Cương lĩnh 1991",
+        "cải cách hành chính",
+        "đường bộ cao tốc",
+        "hạ tầng năng lượng",
+        "hạ tầng số",
+        "Đồng bằng sông Cửu Long",
+      ],
+    ],
+    [
+      15,
+      [
+        "Cách mạng Tháng Tám",
+        "Điện Biên Phủ",
+        "biên giới phía Bắc",
+        "kinh tế thị trường có sự quản lý của Nhà nước",
+        "uy tín quốc tế",
+        "Kỷ nguyên vươn mình",
+        "năm 2026",
+        "Nghị quyết số 19",
+        "28/7/2026",
+      ],
+    ],
   ];
+
   for (const [n, terms] of expected) {
     const q = question(n);
     const pText = q.p.join(" ");
@@ -241,17 +247,17 @@ test("Các câu 2, 3, 5, 6, 8, 11 đồng bộ theo tài liệu Hust Bro", () =>
       );
     }
   }
-  const hustBroText = [2, 3, 5, 6, 8, 11]
-    .map((n) => JSON.stringify(question(n)))
-    .join(" ");
-  for (const legacy of [
-    "con đỉa hai vòi",
-    "Cộng sản đoàn",
-    "Ngô Đình Diệm",
-    "Năm mục tiêu cụ thể",
-    "Bốn lĩnh vực đổi mới",
+
+  const allJson = JSON.stringify(ids.map((n) => question(n)));
+  for (const removed of [
+    "yêu sách 8 điểm",
+    "quốc trái",
+    "12/12/1946",
+    "Đại hội VIII",
+    "nghĩa vụ quốc tế",
+    "viễn thông",
   ]) {
-    assert.ok(!hustBroText.includes(legacy), `Còn chi tiết cũ: ${legacy}`);
+    assert.ok(!allJson.includes(removed), `Còn chi tiết tài liệu cũ: ${removed}`);
   }
 });
 
@@ -347,18 +353,20 @@ test("Ôn nhanh hôm nay ưu tiên Sổ sai và giới hạn 5-10 thẻ", () => 
   assert.ok(q1.includes("8-2") && q1.includes("14-1"));
 });
 
-test("Bảng Chống nhầm trước giờ thi chứa đủ các mốc & cặp khái niệm trọng tâm", () => {
+test("Bảng Chống nhầm trước giờ thi chứa đủ các mốc & cặp khái niệm trọng tâm theo LSĐ_2026.1.pdf", () => {
   const dump = JSON.stringify(CHEAT_ITEMS);
   for (const token of [
-    "12/12/1946",
+    "18/12/1946",
     "19/12/1946",
     "20/12/1946",
+    "22/12/1946",
     "QUYẾT ĐỊNH NHẤT",
     "QUYẾT ĐỊNH TRỰC TIẾP",
     "774,7%",
     "2025",
     "2030",
     "2045",
+    "28/7/2026",
   ]) {
     assert.ok(dump.includes(token), `Thiếu "${token}" trong cheatsheet`);
   }
@@ -367,7 +375,7 @@ test("Bảng Chống nhầm trước giờ thi chứa đủ các mốc & cặp k
 test("Validation kiểm tra đúng drafts và reminder", () => {
   const s = initial();
   s.drafts = {
-    blanks: { 2: { "2-0": "yêu sách 8 điểm" } },
+    blanks: { 2: { "2-0": "vui mừng đến phát khóc" } },
     sorts: { 6: ["6-0", "6-1"] },
   };
   s.reminder = { enabled: true, hour: 21, minute: 15 };

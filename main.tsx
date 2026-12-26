@@ -480,35 +480,38 @@ function Book() {
 }
 
 const events: [string, string, number][] = [
-  ["1911", "Nguyễn Ái Quốc ra đi tìm đường cứu nước", 2],
-  ["1917", "Cách mạng tháng Mười Nga thành công", 2],
-  ["1919", "Gửi bản yêu sách 8 điểm tới Hội nghị Véc-xây", 2],
-  ["1920", "Sáng lập Đảng Cộng sản Pháp, tán thành Quốc tế thứ 3", 2],
-  ["1925", "Tác phẩm Bản án chế độ thực dân Pháp", 2],
-  ["06/1925", "Thành lập Hội Việt Nam Cách mạng Thanh niên", 2],
-  ["1927", "Tác phẩm Đường Kách Mệnh", 2],
-  ["Đầu 1930", "Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam", 2],
-  ["02/1930", "Cương lĩnh chính trị đầu tiên của Đảng", 3],
-  ["08/1945", "Tổng khởi nghĩa tháng Tám", 15],
-  ["02/09/1945", "Nước Việt Nam Dân chủ Cộng hòa ra đời", 15],
+  ["1858", "Thực dân Pháp nổ súng tấn công xâm lược Việt Nam", 2],
+  ["1911", "Nguyễn Ái Quốc ra nước ngoài tìm đường cứu nước", 2],
+  ["1917", "Cách mạng Tháng 10 Nga thành công tác động trực tiếp", 2],
+  ["07/1920", "Đọc Luận cương của Lê-nin, “vui mừng đến phát khóc”", 2],
+  ["12/1920", "Gia nhập Quốc tế Cộng sản, tham gia sáng lập Đảng Cộng sản Pháp", 2],
+  ["1922–1925", "Tác phẩm Bản án chế độ thực dân Pháp", 2],
+  ["06/1925", "Thành lập Hội Việt Nam Cách mạng Thanh niên (Cộng sản đoàn, báo Thanh niên)", 2],
+  ["1925–1927", "Tác phẩm Đường kách mệnh", 2],
+  ["06/01–07/02/1930", "Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam tại Hương Cảng", 2],
+  ["02/1930", "Cương lĩnh chính trị đầu tiên – Cương lĩnh Hồ Chí Minh", 3],
+  ["08/1945", "Thắng lợi của Cách mạng Tháng Tám năm 1945", 15],
   ["23/09/1945", "Thực dân Pháp nổ súng xâm lược Nam Bộ", 5],
   ["25/11/1945", "Chỉ thị “Kháng chiến – Kiến quốc”", 5],
   ["06/03/1946", "Hiệp định sơ bộ Việt – Pháp", 6],
   ["14/09/1946", "Tạm ước Việt – Pháp", 6],
-  ["12/12/1946", "Chỉ thị “Toàn dân kháng chiến”", 6],
-  ["19/12/1946", "Toàn quốc kháng chiến bùng nổ tại Pháo đài Láng", 6],
-  ["20/12/1946", "Phát thanh Lời kêu gọi “Toàn quốc kháng chiến”", 6],
+  ["18/12/1946", "Thực dân Pháp đưa tối hậu thư đặt thời hạn 24 giờ", 6],
+  ["19/12/1946", "Đêm 19/12 kháng chiến toàn quốc bùng nổ tại Pháo Đài Láng", 6],
+  ["20/12/1946", "Lời kêu gọi “Toàn quốc kháng chiến” của Hồ Chủ tịch", 6],
+  ["22/12/1946", "Chỉ thị “Toàn dân kháng chiến” của Trung ương Đảng", 6],
+  ["Đầu 1947", "Tác phẩm “Kháng chiến nhất định thắng lợi” (Trường Chinh)", 6],
   ["1954", "Chiến thắng Điện Biên Phủ và Hiệp định Giơ-ne-vơ", 8],
   ["09/1960", "Đại hội III xác định hai chiến lược cách mạng", 8],
-  ["1975", "Chiến dịch Hồ Chí Minh, giải phóng hoàn toàn miền Nam", 15],
-  ["Sau 1975", "Bảo vệ biên giới Tây Nam và biên giới phía Bắc", 15],
-  ["12/1986", "Đại hội VI mở đầu công cuộc đổi mới toàn diện", 11],
-  ["1996", "Đại hội VIII mở thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa", 15],
-  ["2021", "Đại hội XIII tại Hà Nội từ 25/1 đến 1/2/2021", 14],
-  ["ĐH XIII", "Đánh giá cơ đồ, tiềm lực, vị thế và uy tín quốc tế của Việt Nam", 15],
-  ["2025", "Mục tiêu vượt mức thu nhập trung bình thấp", 14],
-  ["2030", "Mục tiêu đạt thu nhập trung bình cao", 14],
-  ["2045", "Mục tiêu trở thành nước phát triển có thu nhập cao", 14],
+  ["1975", "Đại thắng mùa Xuân 1975, giải phóng miền Nam, thống nhất đất nước", 15],
+  ["Sau 1975", "Chiến đấu bảo vệ biên giới Tây Nam và biên giới phía Bắc", 15],
+  ["12/1986", "Đại hội VI khởi xướng đường lối đổi mới toàn diện", 11],
+  ["2021", "Đại hội XIII tại Thủ đô Hà Nội (25/01 – 01/02/2021)", 14],
+  ["ĐH XIII", "Khẳng định cơ đồ, tiềm lực, vị thế và uy tín quốc tế của Việt Nam", 15],
+  ["2025", "Mục tiêu công nghiệp theo hướng hiện đại, vượt thu nhập trung bình thấp", 14],
+  ["28/07/2026", "Ban hành Nghị quyết số 19 gắn với dấu mốc năm 2026", 15],
+  ["2026", "Việt Nam đạt mức thu nhập trung bình cao, bước vào Kỷ nguyên vươn mình", 15],
+  ["2030", "Mục tiêu 100 năm Đảng: công nghiệp hiện đại, thu nhập trung bình cao", 14],
+  ["2045", "Mục tiêu 100 năm nước: nước phát triển, thu nhập cao", 14],
 ];
 
 function Timeline() {
@@ -569,17 +572,8 @@ function Reference({
   return (
     <article className="reader">
       <div className="sourceInfo">
-        {n === 14 || n === 15 ? (
-          <>
-            {subTab === "pdf" ? "Trích nội dung từ" : "Theo"} Lịch_sử_đảng.pdf
-            · {q.src} · CLB Hỗ trợ Học tập Bách khoa
-          </>
-        ) : (
-          <>
-            {subTab === "pdf" ? "Trích nội dung từ" : "Theo"} Hust Bro · Lịch sử
-            Đảng kỳ 2025.2 · {q.src}
-          </>
-        )}
+        {subTab === "pdf" ? "Trích nội dung từ" : "Theo"} LSĐ_2026.1.pdf ·{" "}
+        {q.src}
       </div>
       {subTab === "full" ? (
         <>
@@ -587,19 +581,18 @@ function Reference({
           {q.body.map((paragraphs, i) => (
             <section key={i}>
               <h3>
-                {n === 15 && i === 5 ? "" : i + 1 + ". "}
-                {q.h[i]}
+                {i + 1}. {q.h[i]}
               </h3>
               {paragraphs.map((t, j) => (
                 <p key={j}>{t}</p>
               ))}
             </section>
           ))}
-          {n !== 15 && <h3>Kết luận</h3>}
+          <h3>Kết luận</h3>
           <p>{q.ending}</p>
         </>
       ) : subTab === "quick" ? (
-        <ol className={n === 15 ? "quick five" : "quick"}>
+        <ol className="quick">
           {keys(n).map((k, i) => (
             <li key={k}>
               <strong>{q.h[i]}</strong>
@@ -623,37 +616,19 @@ function Reference({
         <div className="notice">
           {(n === 2 || n === 3) && (
             <>
-              Hội nghị đầu năm 1930 hợp nhất hai tổ chức. Đông Dương Cộng sản
-              Liên đoàn gia nhập sau. Cần nhớ cả Chánh cương vắn tắt và Sách lược
-              vắn tắt.{" "}
-              <a
-                target="_blank"
-                rel="noreferrer"
-                href="https://www.qdnd.vn/ho-so-su-kien/ky-niem-85-nam-ngay-thanh-lap-dang-cong-san-viet-nam/sang-mai-bai-hoc-doan-ket-tu-ngay-dau-thanh-lap-dang-259683"
-              >
-                Đối chiếu văn kiện
-              </a>
+              Lưu ý theo LSĐ_2026.1.pdf: Hội nghị hợp nhất diễn ra từ
+              06/01–07/02/1930 (tháng 2/1930) tại Cửu Long, Hương Cảng; thông
+              qua Chính cương vắn tắt, Sách lược vắn tắt và Chương trình tóm tắt
+              hợp thành Cương lĩnh Hồ Chí Minh.
             </>
           )}
           {n === 6 && (
             <>
-              Mốc cần phân biệt trong tháng 12/1946.{" "}
-              <a
-                target="_blank"
-                rel="noreferrer"
-                href="https://www.qdnd.vn/van-hoa/doi-song/33-so-bao-quan-doi-nhan-dan-xuat-ban-tai-mat-tran-dien-bien-phu-ket-tinh-vai-tro-bao-chi-cach-mang-trong-khang-chien-chong-phap-1042191"
-              >
-                Chỉ thị Toàn dân kháng chiến
-              </a>{" "}
-              ngày 12/12.{" "}
-              <a
-                target="_blank"
-                rel="noreferrer"
-                href="https://www.qdnd.vn/ky-niem-80-nam-ngay-toan-quoc-khang-chien/bao-ton-ban-thao-loi-keu-goi-toan-quoc-khang-chien-1069646"
-              >
-                Lời kêu gọi Toàn quốc kháng chiến
-              </a>{" "}
-              viết ngày 19/12, phát thanh sáng 20/12.
+              Chuỗi mốc cần phân biệt theo LSĐ_2026.1.pdf: tối hậu thư{" "}
+              <b>18/12/1946</b>, đêm bùng nổ <b>19/12/1946</b> tại Pháo Đài
+              Láng, Lời kêu gọi “Toàn quốc kháng chiến” ngày <b>20/12/1946</b>,
+              Chỉ thị “Toàn dân kháng chiến” ngày <b>22/12/1946</b> và tác phẩm{" "}
+              <i>Kháng chiến nhất định thắng lợi</i> đầu năm <b>1947</b>.
             </>
           )}
         </div>
@@ -1933,10 +1908,10 @@ function Config() {
 
         <h2>Về HUST History</h2>
         <p>
-          Công cụ tự học độc lập dành cho sinh viên HUST. Các câu 2, 3, 5, 6, 8,
-          11 sử dụng đáp án từ tài liệu Hust Bro (Lịch sử Đảng kỳ 2025.2). Câu
-          14 và 15 theo câu 7 và 8 trong Lịch_sử_đảng.pdf của CLB Hỗ trợ Học
-          tập Bách khoa, trang 10–12.
+          Công cụ tự học độc lập dành cho sinh viên HUST. Toàn bộ 8 câu ôn tập
+          được biên soạn theo tài liệu LSĐ_2026.1.pdf (Câu 1–6 và Câu 8–9, trang
+          1–16), giữ nguyên mã câu (2, 3, 5, 6, 8, 11, 14, 15) và 44 khóa tiến độ
+          để tương thích dữ liệu đã lưu.
         </p>
       </div>
     </>
